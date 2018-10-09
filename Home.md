@@ -1,5 +1,3 @@
-# Reference
-
 ## @Scope
 
 A Motif *Scope* is the top-level container for all other Motif features.
