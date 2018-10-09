@@ -18,9 +18,9 @@ interface FooScope {
 
 * Analogous to Dagger [Component](https://google.github.io/dagger/api/latest/dagger/Component.html) or [Subcomponent](https://google.github.io/dagger/api/latest/dagger/Subcomponent.html)
 
-## Access Method
+## Access Methods
 
-An *access method* allows access objects on the dependency graph defined by the [Scope](#scope).
+An *access method* allows access to objects on the dependency graph defined by the [Scope](#scope).
 
 ```java
 @motif.Scope
@@ -40,7 +40,9 @@ interface FooScope {
 
 * Analogous to Dagger Component [provision method](https://google.github.io/dagger/api/latest/dagger/Component.html#provision-methods)
 
-## Child Methods
+## Child Scopes
+
+### Child Methods
 
 A *child method* allows the creation of child [Scopes](#scope).
 
@@ -57,9 +59,35 @@ interface FooScope {
 
 * Declared on top-level [Scope](#scope) interface
 * Returns a type that is itself a [Scope](#scope)
-* Child [Scopes](#scope) have access to dependencies provided by parent factory methods as long as they have been annotated with [@Expose](#expose).
+* [@Expose](#expose)-annotated ancestor [factory methods](#factory-methods) are available to immediate [child scopes](#child-scopes) and automatically transitively available to further descendants.
+* Parameters are [dynamic dependencies](dynamic-dependencies)
 
 ##### Dagger Notes
+
+* Analogous to Dagger Subcomponent [factory method](https://google.github.io/dagger/api/2.14/dagger/Component.html#subcomponents).
+
+### Dynamic Dependencies
+
+*Dynamic dependencies* allow contributions to the Motif DI graph for dependencies that can't be statically provided by the parent or [child Scope](#child-scopes). The canonical example is passing an `AuthToken` retrieved from the network to a [child Scope](#child-scopes). The `AuthToken` in the example below is made available to all child [factory methods](#factory-methods).
+
+```java
+@motif.Scope
+interface OnboardingScope {
+  LoggedInScope loggedIn(AuthToken authToken);
+  ...
+}
+```
+
+##### Spec
+
+* Defined as parameters on [child methods](#child-methods)
+* Multiple parameters allowed
+* Dynamic dependencies are available to the immediate [child scope](#child-scopes)
+* Dynamic dependencies are NOT transitively available to grand-child scopes or further descendants
+
+##### Dagger
+
+Similar behavior can be accomplished with Dagger's [@BindsInstance](https://google.github.io/dagger/api/latest/dagger/BindsInstance.html) or passing dependencies to a [@Module](https://google.github.io/dagger/api/2.14/dagger/Module.html) constructor.
 
 ## @Objects
 
@@ -77,6 +105,6 @@ A `@motif.Objects`-annotated class nested in a Motif Scope interface defines Mot
 
 ### @Spread
 
-## Caching
+### @DoNotCache
 
 ## @Dependencies
