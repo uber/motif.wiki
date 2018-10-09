@@ -16,7 +16,7 @@ interface FooScope {
 
 ##### Dagger Notes
 
-* Analogous to Dagger Component or Subcomponent
+* Analogous to Dagger [Component](https://google.github.io/dagger/api/latest/dagger/Component.html) or [Subcomponent](https://google.github.io/dagger/api/latest/dagger/Subcomponent.html)
 
 ## Access Method
 
@@ -32,15 +32,34 @@ interface FooScope {
 
 ##### Spec
 
-* Defined on top-level Scope interface
+* Declared on top-level [Scope](#scope) interface
 * Parameterless
-* Returns any type that is not a Scope
+* Returns any type that is not a [Scope](#scope)
 
 ##### Dagger Notes
 
-* Analogous to Dagger Component provision method
+* Analogous to Dagger Component [provision method](https://google.github.io/dagger/api/latest/dagger/Component.html#provision-methods)
 
 ## Child Methods
+
+A *child method* allows the creation of child [Scopes](#scope).
+
+```java
+@motif.Scope
+interface FooScope {
+  ChildBScope childA();
+  ChildAScope childB(Bar bar);
+  ...
+}
+```
+
+##### Spec
+
+* Declared on top-level [Scope](#scope) interface
+* Returns a type that is itself a [Scope](#scope)
+* Child [Scopes](#scope) have access to dependencies provided by parent factory methods as long as they have been annotated with [@Expose](#expose).
+
+##### Dagger Notes
 
 ## @Objects
 
