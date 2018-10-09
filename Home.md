@@ -42,15 +42,45 @@ interface FooScope {
 
 ## Child Scopes
 
+[Child methods](#child-methods) declare [Scopes](#scope) as *child Scopes* of other [Scopes](#scope).
+
+```java
+@motif.Scope
+interface ScopeA {
+  ScopeB b();
+}
+
+@motif.Scope
+interface ScopeB {
+  ScopeC c();
+}
+
+@motif.Scope
+interface ScopeC {}
+```
+
+In the example above...
+```
+ScopeA -> ScopeB -> ScopeC
+```
+* `ScopeB` is a *child Scope* of `ScopeA`
+* `ScopeC` is a *child Scope* of `ScopeB`
+* `ScopeC` is a *descendant Scope* of `ScopeA`
+* `ScopeA` is a *parent Scope* of `ScopeB`
+* `ScopeB` is a *parent Scope* of `ScopeC`
+* `ScopeA` is a *ancestor Scope* of `ScopeC`
+
+Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) in `ScopeA` can automatically be used in `ScopeB` or in `ScopeC`.
+
 ### Child Methods
 
-A *child method* allows the creation of child [Scopes](#scope).
+A *child method* allows the creation of [child Scopes](#child--descendant-scopes).
 
 ```java
 @motif.Scope
 interface FooScope {
-  ChildBScope childA();
-  ChildAScope childB(Bar bar);
+  BarScope bar();
+  BazScope baz(SomeDependency d);
   ...
 }
 ```
@@ -59,7 +89,7 @@ interface FooScope {
 
 * Declared on top-level [Scope](#scope) interface
 * Returns a type that is itself a [Scope](#scope)
-* [@Expose](#expose)-annotated ancestor [factory methods](#factory-methods) are available to immediate [child scopes](#child-scopes) and automatically transitively available to further descendants.
+* [@Expose](#expose)-annotated ancestor [factory methods](#factory-methods) are available to immediate [child Scopes](#child-scopes) and automatically transitively available to further descendants.
 * Parameters are [dynamic dependencies](dynamic-dependencies)
 
 ##### Dagger Notes
@@ -82,8 +112,8 @@ interface OnboardingScope {
 
 * Defined as parameters on [child methods](#child-methods)
 * Multiple parameters allowed
-* Dynamic dependencies are available to the immediate [child scope](#child-scopes)
-* Dynamic dependencies are NOT transitively available to grand-child scopes or further descendants
+* Dynamic dependencies are available to the immediate [child Scope](#child-scopes)
+* Dynamic dependencies are NOT transitively available to grand-child Scopes or further descendants
 
 ##### Dagger
 
