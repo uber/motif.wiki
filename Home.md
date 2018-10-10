@@ -80,7 +80,7 @@ Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#f
 
 ### Child Methods
 
-A *child method* allows the creation of [child Scopes](#child--descendant-scopes).
+A *child method* allows the creation of [child Scopes](#child-scopes).
 
 ```java
 @motif.Scope
