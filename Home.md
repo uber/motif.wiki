@@ -181,6 +181,7 @@ A *Factory method* can be one of three types: [Basic](#basic), [Constructor](#co
 * A *provided dependency* is defined by the return type of the *factory method*
 * *Required dependencies* are defined differently based on the type of the *factory method*
 * A *factory method* is valid if all *required dependencies* are provided either by *factory methods* defined on the same [Scope](#scope) or by [@Expose](#expose)-annotated [factory methods](#factory-methods) defined on [ancestor scopes](#child-scopes).
+* A *factory method* must not return *void*.
 
 ##### Dagger Notes
 
@@ -210,6 +211,7 @@ interface FooScope {
 
 ##### Spec
 
+* Method must NOT be `abstract`
 * Required dependencies are defined by method parameters
 
 ##### Dagger notes
@@ -218,11 +220,73 @@ interface FooScope {
 
 ### Constructor
 
+Motif uses the constructor directly to instantiate the *provided dependency*.
+
+```java
+@motif.Scope
+interface FooScope {
+
+  @motif.Objects
+  abstract class Objects {
+
+    abstract Foo foo();
+
+    abstract Bar bar();
+  }
+}
+
+class Foo {
+
+  @javax.Inject
+  Foo(Bar bar) {...}
+
+  Foo() {...}
+}
+
+class Bar {}
+```
+
+##### Spec
+
+* Method must be `abstract`
+* Method must be parameterless
+* Required dependencies are defined by *provided dependency* constructor parameters
+* If the *provided dependency* defines multiple constructors...
+  * Exactly one constructor must be annotated with `@javax.Inject`
+  * Motif will use the `@javax.Inject`-annotated constructor for instantiation
+
 ##### Dagger notes
 
 * Analogous to Dagger constructor injection
 
 ### Binds
+
+Motif uses an instance of the method parameter type to provide the *provided dependency*.
+
+```java
+@motif.Scope
+interface FooScope {
+
+  @motif.Objects
+  abstract class Objects {
+
+    abstract Foo foo(Bar bar); // Binds
+
+    abstract Bar bar(); // Constructor
+  }
+}
+
+interface Foo {}
+
+class Bar implements Foo {}
+```
+
+##### Spec
+
+* Method must be abstract
+* Method must define exactly one parameter
+* Parameter must be assignable to return type
+* Parameter defines the single *required dependency*
 
 ##### Dagger notes
 
