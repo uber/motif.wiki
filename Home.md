@@ -4,9 +4,7 @@ A Motif *Scope* is the top-level container for all other Motif features.
 
 ```java
 @motif.Scope
-interface FooScope {
-  ...
-}
+interface FooScope {}
 ```
 
 ##### Spec
@@ -95,9 +93,9 @@ interface FooScope {
 
 * Declared on top-level [Scope](#scope) interface
 * Returns a type that is itself a [Scope](#scope)
-* [@Expose](#expose)-annotated ancestor [factory methods](#factory-methods) are available to [child 
- and descendant Scopes](#child-scopes).
-* Parameters are [dynamic dependencies](dynamic-dependencies)
+* Dependencies provided by [@Expose](#expose)-annotated [factory methods](#factory-methods) are automatically available to [child 
+ and descendant Scopes](#child-scopes)
+* Parameters define [dynamic dependencies](dynamic-dependencies)
 
 ##### Dagger Notes
 
@@ -130,13 +128,105 @@ Similar behavior can be accomplished with Dagger's [@BindsInstance](https://goog
 
 A `@motif.Objects`-annotated class nested in a Motif Scope interface defines Motif [factory methods](#factory-methods).
 
+```java
+@motif.Scope
+interface FooScope {
+
+  @motif.Objects
+  class Objects {}
+}
+```
+
+##### Spec
+
+* Defined as a nested class of a [Scope](#scope) interface
+* Declares [factory-methods](#factory-methods)
+* May not define any non-static fields
+* May not define any constructors
+
+##### Dagger Notes
+
+* Analogous to Dagger [@Modules](https://google.github.io/dagger/api/latest/dagger/Module.html)
+
 ## Factory Methods
+
+*Factory methods* tell Motif how to construct dependencies.
+
+```java
+@motif.Scope
+interface FooScope {
+
+  @motif.Objects
+  class Objects {
+
+    Foo foo(Bar bar) {
+      return new Foo(bar);
+    }
+
+    Bar bar() {
+      return new Bar();
+    }
+  }
+}
+```
+
+##### Terminology
+
+* A *provided dependency* is the type instantiable by a *factory method*
+* *Required dependencies* are the types required by a *factory method* in order to instantiate the *provided dependency*
+A *Factory method* can be one of three types: [Basic](#basic), [Constructor](#constructor), or [Binds](#binds)
+
+##### Spec
+
+* A *provided dependency* is defined by the return type of the *factory method*
+* *Required dependencies* are defined differently based on the type of the *factory method*
+* A *factory method* is valid if all *required dependencies* are provided either by *factory methods* defined on the same [Scope](#scope) or by [@Expose](#expose)-annotated [factory methods](#factory-methods) defined on [ancestor scopes](#child-scopes).
+
+##### Dagger Notes
+
+* Analogous to Dagger [@Module](https://google.github.io/dagger/api/latest/dagger/Module.html) methods
 
 ### Basic
 
+Motif invokes *basic factory methods* directly in order to instantiate the *provided dependency*.
+
+```java
+@motif.Scope
+interface FooScope {
+
+  @motif.Objects
+  class Objects {
+
+    Foo foo(Bar bar) {
+      return new Foo(bar);
+    }
+
+    Bar bar() {
+      return new Bar();
+    }
+  }
+}
+```
+
+##### Spec
+
+* Required dependencies are defined by method parameters
+
+##### Dagger notes
+
+* Analogous to Dagger [@Provides](https://google.github.io/dagger/api/latest/dagger/Provides.html) method
+
 ### Constructor
 
+##### Dagger notes
+
+* Analogous to Dagger constructor injection
+
 ### Binds
+
+##### Dagger notes
+
+* Analogous to Dagger [@Binds](https://google.github.io/dagger/api/latest/dagger/Binds.html) methods
 
 ### @Expose
 
