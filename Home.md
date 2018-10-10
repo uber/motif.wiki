@@ -173,7 +173,7 @@ interface FooScope {
 
 * A *provided dependency* is the type instantiable by a *factory method*
 * *Required dependencies* are the types required by a *factory method* in order to instantiate the *provided dependency*
-A *Factory method* can be one of three types: [Basic](#basic), [Constructor](#constructor), or [Binds](#binds)
+* A *Factory method* can be one of three types: [Basic](#basic), [Constructor](#constructor), or [Binds](#binds)
 
 ##### Spec
 
