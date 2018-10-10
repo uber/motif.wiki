@@ -35,6 +35,7 @@ interface FooScope {
 * Declared on top-level [Scope](#scope) interface
 * Parameterless
 * Returns any type that is not a [Scope](#scope)
+* Returns a "singleton" scoped to the owning [Scope](#scope) unless the associated [factory method](#factory-method) is annotated with [@DoNotCache](#do-not-cache). See [@DoNotCache](#do-not-cache) for details.
 
 ##### Dagger Notes
 
@@ -63,6 +64,9 @@ In the example above...
 ```
 ScopeA -> ScopeB -> ScopeC
 ```
+
+##### Terminology
+
 * `ScopeB` is a *child Scope* of `ScopeA`
 * `ScopeC` is a *child Scope* of `ScopeB`
 * `ScopeC` is a *descendant Scope* of `ScopeA`
@@ -70,7 +74,9 @@ ScopeA -> ScopeB -> ScopeC
 * `ScopeB` is a *parent Scope* of `ScopeC`
 * `ScopeA` is a *ancestor Scope* of `ScopeC`
 
-Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) in `ScopeA` can automatically be used in `ScopeB` or in `ScopeC`.
+##### Behavior
+
+Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) are automatically available to *child or descendant Scopes*. See [@Expose](#expose) for details.
 
 ### Child Methods
 
