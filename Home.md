@@ -33,7 +33,6 @@ interface FooScope {
 * Declared on top-level [Scope](#scope) interface
 * Parameterless
 * Returns any type that is not a [Scope](#scope)
-* Returns a "singleton" scoped to the owning [Scope](#scope) unless the associated [factory method](#factory-method) is annotated with [@DoNotCache](#do-not-cache). See [@DoNotCache](#do-not-cache) for details.
 
 ##### Dagger Notes
 
