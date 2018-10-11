@@ -100,7 +100,7 @@ interface FooScope {
 
 ### Dynamic Dependencies
 
-*Dynamic dependencies* allow contributions to the Motif DI graph for dependencies that can't be statically provided by the parent or [child Scope](#child-scopes). The canonical example is passing an `AuthToken` retrieved from the network to a [child Scope](#child-scopes). The `AuthToken` in the example below is made available to all child [factory methods](#factory-methods).
+*Dynamic dependencies* allow contributions to the Motif DI graph for dependencies that can't be statically provided by the parent or [child Scope](#child-scopes). The canonical example is passing an `AuthToken` retrieved from the network to a [child Scope](#child-scopes). The `AuthToken` in the example below is made available to `LoggedInScope`.
 
 ```java
 @motif.Scope
