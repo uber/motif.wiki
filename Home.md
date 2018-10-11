@@ -291,7 +291,44 @@ class Bar implements Foo {}
 
 ### @Expose
 
-TODO
+An `@Exposed` [factory method](#factory-methods) exposes the *provided dependency* to [child and descendant Scopes](#child-scopes).
+
+```java
+@motif.Scope
+interface ScopeA {
+
+  ScopeB b();
+  
+  @motif.Objects
+  abstract class Objects {
+
+    @motif.Expose
+    abstract Bar bar();
+  }
+}
+
+@motif.Scope
+interface ScopeB {
+
+  @motif.Objects
+  abstract class Objects {
+
+    // Bar is provided by ScopeA
+    Foo foo(Bar bar) {
+      return new Foo(bar);
+    }
+  }
+}
+```
+
+##### Spec
+
+* A dependency declared in a parent [Scope](#scope) can only be consumed in a [child or descendant scope](#child-scopes) if the providing [factory method](#factory-methods) in the parent is annotated with `@Expose`
+* `@Expose` automatically exposes the provided dependency to all descendants (not just the immediate child)
+
+##### Dagger Notes
+
+* Dagger's [@Subcomponents](https://google.github.io/dagger/api/latest/dagger/Subcomponent.html) behave differently in that all dependencies provided by a Subcomponent are available to children and descendants by default.
 
 ### @Spread
 
