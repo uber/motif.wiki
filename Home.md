@@ -69,11 +69,11 @@ ScopeA -> ScopeB -> ScopeC
 * `ScopeC` is a *descendant Scope* of `ScopeA`
 * `ScopeA` is a *parent Scope* of `ScopeB`
 * `ScopeB` is a *parent Scope* of `ScopeC`
-* `ScopeA` is a *ancestor Scope* of `ScopeC`
+* `ScopeA` is an *ancestor Scope* of `ScopeC`
 
 ##### Behavior
 
-Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) are automatically available to *child or descendant Scopes*. See [@Expose](#expose) for details.
+Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) are automatically available to *child and descendant Scopes*. See [@Expose](#expose) for details.
 
 ### Child Methods
 
