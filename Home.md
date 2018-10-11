@@ -92,8 +92,6 @@ interface FooScope {
 
 * Declared on top-level [Scope](#scope) interface
 * Returns a type that is itself a [Scope](#scope)
-* Dependencies provided by [@Expose](#expose)-annotated [factory methods](#factory-methods) are automatically available to [child 
- and descendant Scopes](#child-scopes)
 * Parameters define [dynamic dependencies](dynamic-dependencies)
 
 ##### Dagger Notes
