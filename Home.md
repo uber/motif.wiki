@@ -291,7 +291,7 @@ class Bar implements Foo {}
 
 ### @Expose
 
-An `@Exposed` [factory method](#factory-methods) exposes the *provided dependency* to [child and descendant Scopes](#child-scopes).
+An `@Exposed`-annotated [factory method](#factory-methods) exposes the *provided dependency* to [child and descendant Scopes](#child-scopes).
 
 ```java
 @motif.Scope
