@@ -186,7 +186,7 @@ interface FooScope {
 
 ### Basic
 
-Motif invokes *basic factory methods* directly in order to instantiate the *provided dependency*.
+Motif invokes *basic [factory methods](#factory-methods)* directly in order to instantiate the *provided dependency*.
 
 ```java
 @motif.Scope
@@ -217,7 +217,7 @@ interface FooScope {
 
 ### Constructor
 
-Motif uses the constructor directly to instantiate the *provided dependency*.
+*Constructor [factory methods](#factory-methods)* tell Motif to use the constructor directly to instantiate the *provided dependency*.
 
 ```java
 @motif.Scope
@@ -258,7 +258,7 @@ class Bar {}
 
 ### Binds
 
-Motif uses an instance of the method parameter type to provide the *provided dependency*.
+*Binds [factory methods](#factory-methods)* tell Motif to use an instance of the method parameter type to provide the *provided dependency*.
 
 ```java
 @motif.Scope
