@@ -73,7 +73,7 @@ ScopeA -> ScopeB -> ScopeC
 
 ##### Behavior
 
-Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-method) are automatically available to *child and descendant Scopes*. See [@Expose](#expose) for details.
+Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-methods) are automatically available to *child and descendant Scopes*. See [@Expose](#expose) for details.
 
 ### Child Methods
 
