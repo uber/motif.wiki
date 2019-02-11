@@ -369,8 +369,9 @@ Motif offers two ways to provide dependencies to child Scopes. Here are some not
 
 ##### [@Expose](#expose)
 
-
+Annotating a factory method with `@Expose` allows *all* descendant Scopes to consume the provided dependency. This is useful for dependencies that are consumed further down the graph, perhaps in multiple different descendant Scopes. If you want to restrict access to the dependency to just the immediate child scope, you may want to use dynamic dependencies.
 
 ##### [Dynamic Dependencies](#dynamic-dependencies)
 
+Dynamic dependencies are dependencies that are passed as parameters into child methods. These dependencies are only available to the immediate child Scope by default. This strategy is appropriate when the dependency can't be provided via a factory method or when you want to restrict access to the dependency to just the immediate child Scope. In the former case, you can still opt-in to allowing access to all descendants by annotating the parameter with `@Expose`.
 
