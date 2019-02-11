@@ -336,6 +336,7 @@ interface ScopeA {
 ##### Spec
 
 * A dependency declared in a parent [Scope](#scope) can only be consumed in a [child or descendant scope](#child-scopes) if the providing [factory method](#factory-methods) in the parent is annotated with `@Expose`
+* Descendants of the immediate child Scope can consume a [dynamic dependency](#dynamic-dependencies) only if the child method parameter is annotated with `@Expose`.
 * `@Expose` automatically exposes the provided dependency to all descendants (not just the immediate child)
 
 ##### Dagger Notes
