@@ -365,4 +365,12 @@ TODO
 
 ## @Expose vs Dynamic Dependencies
 
-TODO
+Motif offers two ways to provide dependencies to child Scopes. Here are some notes on how they differ and when it's appropriate to use each.
+
+##### [@Expose](#expose)
+
+
+
+##### [Dynamic Dependencies](#dynamic-dependencies)
+
+
