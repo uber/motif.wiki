@@ -302,6 +302,7 @@ interface ScopeA {
   @motif.Objects
   abstract class Objects {
 
+    // Bar can be consumed in descendants of ScopeA.
     @motif.Expose
     abstract Bar bar();
   }
