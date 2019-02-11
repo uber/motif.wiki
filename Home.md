@@ -75,7 +75,7 @@ ScopeA -> ScopeB -> ScopeC
 
 Any dependencies provided by an [@Expose](#expose)-annotated [factory method](#factory-methods) are automatically available to *child and descendant Scopes*. See [@Expose](#expose) for details.
 
-### Child Methods
+## Child Methods
 
 A *child method* allows the creation of [child Scopes](#child-scopes).
 
@@ -98,7 +98,7 @@ interface FooScope {
 
 * Analogous to Dagger Subcomponent [factory method](https://google.github.io/dagger/api/2.14/dagger/Component.html#subcomponents).
 
-### Dynamic Dependencies
+## Dynamic Dependencies
 
 *Dynamic dependencies* allow contributions to the Motif DI graph for dependencies that can't be statically provided by the parent or [child Scope](#child-scopes). The canonical example is passing an `AuthToken` retrieved from the network to a [child Scope](#child-scopes). The `AuthToken` in the example below is made available to `LoggedInScope`.
 
@@ -293,7 +293,7 @@ class Bar implements Foo {}
 
 * Analogous to Dagger [@Binds](https://google.github.io/dagger/api/latest/dagger/Binds.html) methods
 
-### @Expose
+## @Expose
 
 An `@Exposed`-annotated [factory method](#factory-methods) exposes the *provided dependency* to [child and descendant Scopes](#child-scopes).
 
@@ -351,11 +351,11 @@ interface ScopeA {
 
 * [@Expose vs Dynamic Dependencies](#expose-vs-dynamic-dependencies)
 
-### @Spread
+## @Spread
 
 TODO
 
-### @DoNotCache
+## @DoNotCache
 
 TODO
 
