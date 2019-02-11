@@ -321,6 +321,17 @@ interface ScopeB {
 }
 ```
 
+[Dynamic dependencies](#dynamic-dependencies) are only exposed to the immediate [child Scope](#child-scopes) by default. Annotate the [child method](#child-methods) parameter with @Expose to allow all descendant scopes to consume the dynamic dependency.
+
+```java
+@motif.Scope
+interface ScopeA {
+
+  // All descendants of ScopeB can consume AuthToken.
+  ScopeB b(@Expose AuthToken authToken);
+}
+```
+
 ##### Spec
 
 * A dependency declared in a parent [Scope](#scope) can only be consumed in a [child or descendant scope](#child-scopes) if the providing [factory method](#factory-methods) in the parent is annotated with `@Expose`
