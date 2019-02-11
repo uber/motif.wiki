@@ -117,9 +117,13 @@ interface OnboardingScope {
 * Dynamic dependencies are available to the immediate [child Scope](#child-scopes)
 * Dynamic dependencies are NOT transitively available to grand-child Scopes or further descendants
 
-##### Dagger
+##### Dagger Notes
 
 Similar behavior can be accomplished with Dagger's [@BindsInstance](https://google.github.io/dagger/api/latest/dagger/BindsInstance.html) or passing dependencies to a [@Module](https://google.github.io/dagger/api/2.14/dagger/Module.html) constructor.
+
+##### Related
+
+* [@Expose vs Dynamic Dependencies](#expose-vs-dynamic-dependencies)
 
 ## @Objects
 
@@ -211,7 +215,7 @@ interface FooScope {
 * Method must NOT be `abstract`
 * Required dependencies are defined by method parameters
 
-##### Dagger notes
+##### Dagger Notes
 
 * Analogous to Dagger [@Provides](https://google.github.io/dagger/api/latest/dagger/Provides.html) method
 
@@ -252,7 +256,7 @@ class Bar {}
   * Exactly one constructor must be annotated with `@javax.Inject`
   * Motif will use the `@javax.Inject`-annotated constructor for instantiation
 
-##### Dagger notes
+##### Dagger Notes
 
 * Analogous to Dagger constructor injection
 
@@ -285,7 +289,7 @@ class Bar implements Foo {}
 * Parameter must be assignable to return type
 * Parameter defines the single *required dependency*
 
-##### Dagger notes
+##### Dagger Notes
 
 * Analogous to Dagger [@Binds](https://google.github.io/dagger/api/latest/dagger/Binds.html) methods
 
@@ -342,6 +346,10 @@ interface ScopeA {
 ##### Dagger Notes
 
 * Dagger's [@Subcomponents](https://google.github.io/dagger/api/latest/dagger/Subcomponent.html) behave differently in that all dependencies provided by a Subcomponent are available to children and descendants by default.
+
+##### Related
+
+* [@Expose vs Dynamic Dependencies](#expose-vs-dynamic-dependencies)
 
 ### @Spread
 
