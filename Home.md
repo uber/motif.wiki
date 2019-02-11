@@ -92,7 +92,7 @@ interface FooScope {
 
 * Declared on top-level [Scope](#scope) interface
 * Returns a type that is itself a [Scope](#scope)
-* Parameters define [dynamic dependencies](dynamic-dependencies)
+* Parameters define [dynamic dependencies](#dynamic-dependencies)
 
 ##### Dagger Notes
 
