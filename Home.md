@@ -355,6 +355,6 @@ TODO
 
 TODO
 
-## Dynamic Dependencies vs @Expose
+## @Expose vs Dynamic Dependencies
 
 TODO
