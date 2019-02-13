@@ -353,7 +353,38 @@ interface ScopeA {
 
 ## @Spread
 
-TODO
+An `@Spread`-annotated [factory method](#factory-methods) behaves as the factory would normally except that it also exposes types provided by any "spreadable" methods on the *provided dependency* class. A method is "spreadable" if it public, non-void, and parameterless.
+
+```java
+public class Foo {
+  public String string() {
+    return "s";
+  }
+}
+
+@motif.Scope
+interface FooScope {
+  
+  @motif.Objects
+  class Objects {
+    
+    @motif.Spread
+    Foo foo() {
+      return new Foo();
+    }
+
+    // String is provided by Foo.string()
+    Bar bar(String string) {
+      return new Bar(string);
+    }
+  }
+}
+```
+
+##### Spec
+
+* `@Spread`-annotated [factory methods](#factory-methods) provide the return type and types returned by any *spreadable* methods declared by the return type.
+* A method is *spreadable* if it is public, non-void, and parameterless.
 
 ## @DoNotCache
 
