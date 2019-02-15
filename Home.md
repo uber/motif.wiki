@@ -353,12 +353,16 @@ interface ScopeA {
 
 ## @Spread
 
-An `@Spread`-annotated [factory method](#factory-methods) behaves as the factory would normally except that it also exposes types provided by any "spreadable" methods on the *provided dependency* class. A method is "spreadable" if it public, non-void, and parameterless.
+`@Spread` is best explained by example. In the code snippet below, `Bar` receives its `String` dependency from `Foo`'s `Foo.string()` method and its `Integer` dependency from `Foo.integer()`.
 
 ```java
 public class Foo {
   public String string() {
     return "s";
+  }
+  
+  public Integer integer() {
+    return 1;
   }
 }
 
@@ -374,12 +378,15 @@ interface FooScope {
     }
 
     // String is provided by Foo.string()
-    Bar bar(String string) {
-      return new Bar(string);
+    // Integer is provided by Foo.integer()
+    Bar bar(Foo foo, String string, Integer integer) {
+      return new Bar(foo, string, integer);
     }
   }
 }
 ```
+
+`@Spread`-annotated methods provide any types returned by public, void, parameterless methods declared by the factory method's provided dependency.
 
 ##### Spec
 
