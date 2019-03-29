@@ -395,7 +395,7 @@ interface FooScope {
 
 ## @DoNotCache
 
-TODO
+Objects provided by factory methods are cached by default. This means that the same instance will be provided anywhere a given type is requested. To opt out of this behavior, annotate the providing factory method with `@DoNotCache`.
 
 ## @Dependencies
 
