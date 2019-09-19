@@ -413,3 +413,21 @@ Annotating a factory method with `@Expose` allows *all* descendant Scopes to con
 
 Dynamic dependencies are dependencies that are passed as parameters into child methods. These dependencies are only available to the immediate child Scope by default. This strategy is appropriate when the dependency can't be provided via a factory method or when you want to restrict access to the dependency to just the immediate child Scope. In the former case, you can still opt-in to allowing access to all descendants by annotating the parameter with `@Expose`.
 
+## Code Generation Mode
+
+Motif has a few different code generation modes:
+
+**Java**
+* **This is the default for Java Motif code**
+* Explicitly enable with `-Amotif.mode=java`
+* Generates a pure Java implementation
+
+**Kotlin**
+* **This is the default for Kotlin Motif code**
+* Explicitly enable with `-Amotif.mode=kotlin`
+* Generates a pure Kotlin implementation
+* Avoids mixed source-sets
+
+**Dagger**
+* Warning: This is not recommended and may be removed in the future
+* Must be enabled explicitly: `-Amotif.mode=dagger`
