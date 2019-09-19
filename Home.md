@@ -399,7 +399,7 @@ Objects provided by factory methods are cached by default. This means that the s
 
 ## @Dependencies
 
-TODO
+Explicitly declares the dependencies expected from the parent `Scope`. This allows Motif to generated missing dependencies errors. A typical pattern is to only declare an `@Dependencies` interface at the root scope.
 
 ## @Expose vs Dynamic Dependencies
 
