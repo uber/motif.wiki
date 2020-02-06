@@ -397,9 +397,20 @@ interface FooScope {
 
 Objects provided by factory methods are cached by default. This means that the same instance will be provided anywhere a given type is requested. To opt out of this behavior, annotate the providing factory method with `@DoNotCache`.
 
-## @Dependencies
+## Creatable / ScopeFactory
 
-Explicitly declares the dependencies expected from the parent `Scope`. This allows Motif to generated missing dependencies errors. A typical pattern is to only declare an `@Dependencies` interface at the root scope.
+Explicitly declares the dependencies of a given Scope.
+
+```java
+@Scope
+interface FooScope extends Creatable<FooDependencies> {}
+
+interface FooDependencies {
+  Bar bar();
+}
+
+FooScope fooScope = ScopeFactory.create(FooScope.class, fooDependencies);
+```
 
 ## @Expose vs Dynamic Dependencies
 
