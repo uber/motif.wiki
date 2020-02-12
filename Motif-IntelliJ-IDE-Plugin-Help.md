@@ -1,6 +1,8 @@
 ## How do I view the Motif scopes graph?
 You can visualize and browse the entire Motif scopes graph by opening Motif plugin window and click the 'Refresh' button. Upon graph computation, you will see in the 'All Scopes' tab the list of root scopes. These scopes can expanded individually, but you can also expand the entire hierarchy to view all scopes by clicking the 'Expand' button.
 
+[[images/viewgraph.gif]]
+
 ## How do I locate my scope in the Motif scopes graph?
 In the 'All Scopes' tab, press `CMD + f` and type the first letters of your scope name. You can navigate through matching scope with up/down arrow keys.
 
