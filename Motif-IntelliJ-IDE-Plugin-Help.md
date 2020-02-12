@@ -3,12 +3,20 @@ You can visualize and browse the entire Motif scopes graph by opening Motif plug
 
 [[images/viewgraph.gif]]
 
+
+[[images/error.gif]]
+
+[[images/metadata.gif]]
+
 ## How do I locate my scope in the Motif scopes graph?
 In the 'All Scopes' tab, press `CMD + f` and type the first letters of your scope name. You can navigate through matching scope with up/down arrow keys.
+
+[[images/find.gif]]
 
 ## How can I see the list of ancestors for my scope?
 In the Project or Editor window, right click on your scope and select 'Motif' -> 'Show Ancestors'
 
+[[images/ancestors.gif]]
 ## How can I see where an object / scope is used in Motif?
 In the Project or Editor window, right click on your scope and select 'Motif' -> 'Find Usage'
 
