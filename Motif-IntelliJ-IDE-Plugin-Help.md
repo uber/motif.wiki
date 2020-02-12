@@ -8,6 +8,10 @@ In the 'All Scopes' tab, press `CMD + f` and type the first letters of your scop
 
 [[images/find.gif]]
 
+
+
+
+
 ## How can I see the list of ancestors for my scope?
 In the Project or Editor window, right click on your scope and select 'Motif' -> 'Show Ancestors'
 
