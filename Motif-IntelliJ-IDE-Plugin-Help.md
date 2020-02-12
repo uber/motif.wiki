@@ -20,6 +20,7 @@ If you made code changes since the last time you refreshed the Motif graph, you 
 
 ## How can I see which dependencies are provided (or consumed) by my scope?
 In the 'All Scopes' tab, click on your scope. The metadata panel below will display the display of objects it provides internally and externally (@Expose). It will also show the list of objects from the graph consumed by this scope. These entries can be expanded to reveal which scope is provided a given object.
+
 [[images/metadata.gif]]
 
 
